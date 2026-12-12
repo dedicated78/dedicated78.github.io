@@ -231,7 +231,7 @@ export const Set8: React.FC<{t: number; fade?: number}> = ({t, fade = 1}) => {
   const mark = pr(t, Q.weekly + 0.35, 0.3, EZ.back);
   const remind = pr(t, Q.routine - 0.1, 0.35, EZ.back) * (1 - pr(t, Q.lindaCard - 0.35, 0.35, EZ.in));
   const habit = pr(t, Q.guarantee, 0.35) * (1 - pr(t, Q.lindaCard - 0.35, 0.35, EZ.in));
-  const lindaP = pr(t, Q.lindaCard, 0.45, EZ.back) * (1 - pr(t, Q.sorry - 0.05, 0.3, EZ.in)); // clears for the shout
+  const lindaP = pr(t, Q.lindaCard, 0.45, EZ.back) * (1 - pr(t, Q.sorry - 0.32, 0.26, EZ.in)); // gone before the push-in reaches it
   const skel = pr(t, Q.april - 0.25, 0.4, EZ.back);
 
   return (
