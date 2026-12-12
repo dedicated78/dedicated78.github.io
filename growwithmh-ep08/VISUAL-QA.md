@@ -75,3 +75,13 @@ Checked and clean:
 - Series palette, studio, kickers, captions, and the established end card with the series logo file.
 
 **Limit of this QA:** I can't play video in real time. Timing and motion were verified frame by frame, and audio by measurement, so please give the episode one normal-speed playback with sound.
+
+## Post-delivery fix: Business Profile stick arm clipped (reported from ~50 s)
+
+- **Defect (confirmed):** the profile's left stick arm, the one on the viewer's left, was cut at a vertical line, world x ≈ 684. The clip line was the left edge of the character's container. Wide poses lost the arm (open, cheer, point). Only a short stub stayed visible, so the limb looked like it pointed backward. Worst at 50–65 s (53.6, 58.6 and 61.0 s), and also present in earlier wide poses.
+- **Cause:** Chrome clipped SVG drawing that spilled to the left of its positioned container inside the 3D world layer. Overflow there is not reliable.
+- **Fix:** in `ProfileChar.tsx`, `PAD` and `profileBox()` make the container span the full padded drawing canvas, and the SVG viewBox is padded to match. Nothing is drawn at negative coordinates any more. Set8 positions the profile with `profileBox()`; its shadow and stale badge are offset by `PAD`. The character design and poses are unchanged.
+- **Verification:**
+  - Full re-render: 2160 frames, 72.000 s, H.264/AAC, 0 decode errors, 0 black or frozen segments.
+  - Loudness −14.3 LUFS, peak −1.8 dBFS. Audio is bit-identical to the earlier render.
+  - Profile-region strips at 3 fps (3.4–34.4 s) and 4 fps (51–65 s): both arms are complete and attached at the shoulders in every pose.
