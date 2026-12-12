@@ -42,6 +42,10 @@ const lerp = (a: number, b: number, x: number) => a + (b - a) * x;
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 const rad = (d: number) => (d * Math.PI) / 180;
 const INK = '#1B1B1B';
+/** Padded drawing canvas around the 300 x 520 character box (viewBox units). */
+/** Container box for a character whose 300 x 520 body box has its top-left at (left, top), `width` wide. */
+export const profileBox = (left: number, top: number, width: number) => ({left: left - (PAD.x * width) / 300, top: top - (PAD.y * width) / 300, width: (PAD.w * width) / 300, height: (PAD.h * width) / 300});
+export const PAD = {x: 140, y: 80, w: 580, h: 680};
 
 export const ProfileChar: React.FC<{pose: ProfilePose; width?: number; t: number}> = ({pose: p, width = 300, t}) => {
   const L = clamp01(p.limbs);
@@ -82,7 +86,10 @@ export const ProfileChar: React.FC<{pose: ProfilePose; width?: number; t: number
   const n = clamp01(p.neglect);
   const fr = clamp01(p.fresh);
   return (
-    <svg width={width} height={(width * 520) / 300} viewBox="0 0 300 520" style={{overflow: 'visible'}}>
+    // The canvas is padded on every side so every limb pose (max reach ~100 units past the body edges)
+    // is drawn inside the SVG viewport. Place it with profileBox(): its container must span this whole
+    // canvas, because Chrome clips content that spills to the left/top of a box inside the 3D world.
+    <svg width={(width * PAD.w) / 300} height={(width * PAD.h) / 300} viewBox={`${-PAD.x} ${-PAD.y} ${PAD.w} ${PAD.h}`} style={{display: 'block'}}>
       <defs>
         <linearGradient id="pfBody" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#FFFFFF" />

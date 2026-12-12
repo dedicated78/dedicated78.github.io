@@ -4,7 +4,7 @@ import {C} from '../theme';
 import {EZ, Q, keyed, lerp, pr, speakerAt, voice} from '../timing';
 import {OWNER_REST, OwnerPose} from '../chars/Owner';
 import {Pin, PIN_REST, PinPose} from '../chars/Pin';
-import {ARM, PROFILE_REST, ProfileChar, ProfilePose} from '../chars/ProfileChar';
+import {ARM, PAD, PROFILE_REST, ProfileChar, ProfilePose, profileBox} from '../chars/ProfileChar';
 import {armTo} from '../chars/rig';
 import {Card3D, EDGE, Obj} from '../components/Card3D';
 import {Hl, Kicker} from '../components/Text';
@@ -335,16 +335,23 @@ export const Set8: React.FC<{t: number; fade?: number}> = ({t, fade = 1}) => {
           )}
           <OwnerAt x={OWN.x + fs.dx} y={OWN.y + fs.dy} w={OWN.w} pose={o} />
           {/* the Business Profile */}
-          <div style={{position: 'absolute', left: PROF.x - 150 - 22 * (land > 0.5 ? 0 : 0), top: PROF_TOP + floatY + Math.sin(t * 2) * 2 * land, width: PROF.w}}>
-            {land > 0.05 && <div style={{position: 'absolute', left: 60, top: 500, width: 180, height: 26, borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(25,43,42,0.28), rgba(25,43,42,0))', opacity: land, transform: `translateY(${-floatY}px)`}} />}
-            <ProfileChar pose={pp} width={PROF.w} t={t} />
-            {stale > 0.01 && (
-              <div style={{position: 'absolute', right: -8, top: -14, width: 46, height: 46, borderRadius: '50%', background: '#B5792C', display: 'grid', placeItems: 'center', boxShadow: '0 8px 16px -6px rgba(25,43,42,0.5)', transform: `scale(${stale})`}}>
-                <Txt size={22} weight={800} color={C.cream}>
-                  3
-                </Txt>
-              </div>
-            )}
+          {/* the Business Profile — its container spans the whole padded canvas, so no limb is ever clipped */}
+          <div style={{position: 'absolute', ...profileBox(PROF.x - 150, PROF_TOP + floatY + Math.sin(t * 2) * 2 * land, PROF.w)}}>
+            <div style={{position: 'absolute', left: (PAD.x * PROF.w) / 300, top: (PAD.y * PROF.w) / 300, width: PROF.w, height: (520 * PROF.w) / 300}}>
+              {land > 0.05 && <div style={{position: 'absolute', left: 60, top: 500, width: 180, height: 26, borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(25,43,42,0.28), rgba(25,43,42,0))', opacity: land, transform: `translateY(${-floatY}px)`}} />}
+            </div>
+            <div style={{position: 'absolute', left: 0, top: 0}}>
+              <ProfileChar pose={pp} width={PROF.w} t={t} />
+            </div>
+            <div style={{position: 'absolute', left: (PAD.x * PROF.w) / 300, top: (PAD.y * PROF.w) / 300, width: PROF.w, height: (520 * PROF.w) / 300}}>
+              {stale > 0.01 && (
+                <div style={{position: 'absolute', right: -8, top: -14, width: 46, height: 46, borderRadius: '50%', background: '#B5792C', display: 'grid', placeItems: 'center', boxShadow: '0 8px 16px -6px rgba(25,43,42,0.5)', transform: `scale(${stale})`}}>
+                  <Txt size={22} weight={800} color={C.cream}>
+                    3
+                  </Txt>
+                </div>
+              )}
+            </div>
           </div>
         </Z>
 
