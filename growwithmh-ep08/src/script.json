@@ -1,0 +1,201 @@
+{
+  "note": "Episode 08 lines in the brief's mandatory order. src = [transcript entry, first word, last word]. Caption label fix (timing kept): \"You're competitors\" -> \"YOUR COMPETITORS\".",
+  "leadIn": 0.3,
+  "tail": 2.3,
+  "lines": [
+    {
+      "id": "L01",
+      "who": "owner",
+      "src": [
+        0,
+        0,
+        9
+      ],
+      "text": "Why isn't my Google Business Profile bringing me more customers?",
+      "gapAfter": 1.1,
+      "why": "the profile wakes up"
+    },
+    {
+      "id": "L02",
+      "who": "profile",
+      "src": [
+        1,
+        0,
+        9
+      ],
+      "text": "Oh! You remember I exist? I thought we broke up!",
+      "gapAfter": 0.7,
+      "why": "he jumps"
+    },
+    {
+      "id": "L03",
+      "who": "owner",
+      "src": [
+        2,
+        0,
+        3
+      ],
+      "text": "Wait... you can TALK?!",
+      "gapAfter": 0.7,
+      "why": "surprised reaction, then the profile's frustrated pose"
+    },
+    {
+      "id": "L04",
+      "who": "owner",
+      "src": [
+        3,
+        0,
+        6
+      ],
+      "text": "What?! I check Google Maps every morning!",
+      "gapAfter": 0.4
+    },
+    {
+      "id": "L05",
+      "who": "profile",
+      "src": [
+        4,
+        0,
+        7
+      ],
+      "text": "YOUR COMPETITORS! You've ignored me for SIX MONTHS!",
+      "gapAfter": 0.45
+    },
+    {
+      "id": "L06",
+      "who": "owner",
+      "src": [
+        5,
+        0,
+        6
+      ],
+      "text": "Come on... it can't be THAT bad.",
+      "gapAfter": 0.75,
+      "why": "unimpressed look"
+    },
+    {
+      "id": "L07",
+      "who": "profile",
+      "src": [
+        6,
+        0,
+        20
+      ],
+      "text": "My last photo is from opening day! Three reviews are waiting for a reply! And my website link leads to NOWHERE!",
+      "gapAfter": 0.45
+    },
+    {
+      "id": "L08",
+      "who": "owner",
+      "src": [
+        7,
+        0,
+        3
+      ],
+      "text": "Okay... that sounds bad.",
+      "gapAfter": 1.0,
+      "why": "the Maps Assistant arrives; counseling room"
+    },
+    {
+      "id": "L09",
+      "who": "assistant",
+      "src": [
+        8,
+        0,
+        6
+      ],
+      "text": "Sir... even your houseplants get more attention.",
+      "gapAfter": 0.85,
+      "why": "the plant; the profile is offended"
+    },
+    {
+      "id": "L10",
+      "who": "assistant",
+      "src": [
+        9,
+        0,
+        7
+      ],
+      "text": "Your Business Profile needs maintenance, not relationship counseling.",
+      "gapAfter": 0.6
+    },
+    {
+      "id": "L11",
+      "who": "narrator",
+      "src": [
+        10,
+        0,
+        9
+      ],
+      "text": "Managing your Google Business Profile isn't a one-time task.",
+      "gapAfter": 0.35
+    },
+    {
+      "id": "L12",
+      "who": "narrator",
+      "src": [
+        11,
+        0,
+        15
+      ],
+      "text": "Keep your business information accurate, fix broken links, add genuine photos, and respond to customer reviews.",
+      "gapAfter": 0.7
+    },
+    {
+      "id": "L13",
+      "who": "owner",
+      "src": [
+        12,
+        0,
+        7
+      ],
+      "text": "So... should we have a weekly check-in?",
+      "gapAfter": 0.4
+    },
+    {
+      "id": "L14",
+      "who": "assistant",
+      "src": [
+        13,
+        0,
+        7
+      ],
+      "text": "That's a maintenance routine. Not a ranking guarantee.",
+      "gapAfter": 0.55
+    },
+    {
+      "id": "L15",
+      "who": "profile",
+      "src": [
+        14,
+        0,
+        11
+      ],
+      "text": "Finally! Can you start with Linda's review? She's been waiting since April!",
+      "gapAfter": 0.45
+    },
+    {
+      "id": "L16",
+      "who": "owner",
+      "src": [
+        15,
+        0,
+        1
+      ],
+      "text": "SORRY, LINDA!",
+      "gapAfter": 2.0,
+      "why": "push-in, ~0.7 s hold, then 'YOUR BUSINESS PROFILE NEEDS ATTENTION TOO.'"
+    },
+    {
+      "id": "L17",
+      "who": "narrator",
+      "src": [
+        16,
+        0,
+        6
+      ],
+      "text": "GrowwithMH. Get found. Stay connected.",
+      "gapAfter": 0
+    }
+  ]
+}
