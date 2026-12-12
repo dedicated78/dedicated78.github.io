@@ -18,7 +18,7 @@ const GRID = [
 export const Lesson8: React.FC<{t: number}> = ({t}) => {
   const inP = pr(t, Q.lessonIn - 0.05, 0.35);
   const outP = pr(t, Q.lessonOut - 0.2, 0.35, EZ.in);
-  const head = pr(t, Q.lessonIn + 0.35, 0.5, EZ.back); // after the set's last kicker has cleared
+  const head = pr(t, Q.lessonIn + 0.2, 0.4, EZ.back); // right after the set's last kicker has cleared
   const sub = pr(t, Q.oneTime - 0.1, 0.4, EZ.back);
   const at = [Q.accurate, Q.links, Q.photos12, Q.reviews12];
   return (
