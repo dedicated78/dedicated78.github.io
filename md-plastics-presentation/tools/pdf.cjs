@@ -9,23 +9,25 @@ const path = require('path');
   const tmp = fs.mkdtempSync('/tmp/claude-0/s/813844786297/scratchpad/pdf-');
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1.25 });
-  await p.goto(base + '?preview#1'); await p.waitForTimeout(1200);
+  for (const [page, name] of [[base, 'MD-Plastics-Presentation.pdf'], [base.replace(/index\.html$/, 'proposal.html'), 'MD-Plastics-Independent-Audit-Proposal.pdf']]) {
+  await p.goto(page + '?preview#1'); await p.waitForTimeout(1200);
   const list = await p.evaluate(() => [...document.querySelectorAll('.slide')].map(s => +(s.dataset.steps || 0)));
   const shots = [];
   for (let i = 0; i < list.length; i++) for (let st = 0; st <= list[i]; st++) {
     await p.evaluate(h => { location.hash = h; }, '#' + (i + 1) + (st ? '.' + st : ''));
     await p.waitForTimeout(900);
-    const f = path.join(tmp, String(shots.length).padStart(2, '0') + '.jpg');
+    const f = path.join(tmp, name + String(shots.length).padStart(2, '0') + '.jpg');
     await p.screenshot({ path: f, type: 'jpeg', quality: 88 }); shots.push(f);
   }
-  const out = path.join(root, 'dist', 'MD-Plastics-Presentation.pdf');
+  const out = path.join(root, 'dist', name);
   execFileSync('python3', ['-I', '-c', `
 import sys
 from PIL import Image
 ims=[Image.open(f).convert('RGB') for f in sys.argv[2:]]
 ims[0].save(sys.argv[1], save_all=True, append_images=ims[1:], resolution=180)
 `, out, ...shots]);
-  console.log('deck pdf', out, shots.length, 'pages');
+  console.log('pdf', out, shots.length, 'pages');
+  }
   const priv = path.join(root, 'private');
   if (fs.existsSync(priv)) {
     fs.mkdirSync(path.join(root, 'dist', 'private'), { recursive: true });

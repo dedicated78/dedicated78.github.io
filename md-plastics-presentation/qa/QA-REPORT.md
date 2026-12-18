@@ -1,68 +1,112 @@
-# QA report: MD Plastics review deck
+# QA report: MD Plastics review deck and audit walkthrough
 
-Date: 18 Dec 2026. Tools: Chromium (Playwright, headless) and direct HTTP checks of the live site. No real laptop, Google Meet or GPU was available here; see "Not verified".
+Date: 18 Dec 2026.
 
-## Functional checks: `tools/journeys.cjs`, 27 checks
+**Tools:** Chromium (Playwright, headless) and direct HTTP checks of the live site. No real laptop, Google Meet or GPU was available here; see "Not verified".
+
+## Functional checks: `tools/journeys.cjs`, 38 checks
 
 | Build | Result |
 |---|---|
-| Served source (`http://…/index.html`) | 27/27 pass |
-| Offline single file opened from disk (`file://…/dist/MD-Plastics-Presentation.html`) | 27/27 pass, 3 consecutive runs |
+| Served source (`http://…/index.html`) | 38/38 pass |
+| Offline single files opened from disk (`file://…/dist/MD-Plastics-Presentation.html`) | 38/38 pass, repeated runs |
 
-The checks cover the following:
+What the checks cover:
 
-- **Keyboard:** →, Space, ←, Home, End, number + Enter, and the slide 6 fragment step forward and back.
-- **Overlays:** the overview opens and its click-to-jump works; black screen, help and Esc work.
-- **Concept site:** D opens it on slide 12, the site loads inside the deck, and Back returns to slide 12. Reopening keeps its scroll position (2500 → 2500 px when served; from disk the frame isn't reloaded, so it keeps its state).
-- **Presenter view:** P opens it and it shows the current slide's notes. Presenter → advances the audience window, and audience → updates the presenter. Its previews use the non-interactive preview mode.
-- **Privacy and errors:** the audience page contains no private note text, and there are no console or page errors.
+- **Deck keys:** →, Space, ←, Home, End (lands on 13), number + Enter, and the slide 6 extra step forward and back.
+- **Overlays:**
+  - The overview opens and click-to-jump works.
+  - The black screen, help and Esc work.
+- **Concept site:**
+  - D opens it on slide 12 and it loads inside the deck.
+  - Back returns to slide 12.
+  - Reopening keeps its scroll position.
+- **Audit walkthrough:**
+  - A opens it inside the deck, and the presenter view switches to the walkthrough notes and previews.
+  - Deck keys are forwarded through to step 10 (scope).
+  - On the price step, the presenter's first press turns the report over with the amount still hidden; the second press reveals it.
+  - "Questions & next steps" appears only after the reveal and lands on slide 13.
+  - Reopening keeps the walkthrough's position, and Esc inside the walkthrough closes it.
+- **Presenter view:**
+  - P opens it with the current notes.
+  - Presenter → and audience → keep the two windows in sync.
+- **Privacy:**
+  - The audience page contains no private note text.
+  - The main deck DOM, with embedded image data removed, matches none of `$650`, `USD`, `GrowwithMH`, `invoice`, `investment` or `one-time`.
+- **Errors:** none in the console or on the page.
 
-Earlier, one check ("step reveals Houston caption") failed intermittently. It sampled opacity 400 ms into a 600 ms fade. That was a test timing issue, not a deck defect; the wait is now 1000 ms.
+**Standalone walkthrough** (opened directly from disk, not embedded):
+- The Back and "Questions & next steps" buttons stay hidden.
+- The reveal is off at `#11` and on at `#11.1`; ← hides it again.
+- There are no errors and no external requests.
+
+## Branding and pricing sweep
+
+`index.html`, `assets/js/deck.js`, `assets/css/deck.css` and `dist/MD-Plastics-Presentation.html` contain:
+- 0 occurrences of "GrowwithMH" or "invoice", and no price.
+- The name line "Mehedi Hassan · Independent SEO Consultant" on the title and close slides.
+
+The walkthrough carries the same name line and no company branding. It shows only "USD $650 · One-time independent website audit · No ongoing commitment", with no tiers, discounts or monthly figures.
+
+**Known, not changed by instruction:** the homepage concept (`md-plastics/`, copied into `dist/`) still has a footer line saying "prepared by GrowwithMH". It shows when the concept is scrolled to the bottom during the demo.
 
 ## Visual review
 
-- Every slide and step was screenshotted at 1920×1080 in static mode and inspected. Final copies are at 2× in `screenshots/`.
-- Mid-transition frames were inspected at 350, 900 and 2600 ms for slides 2, 3, 4, 5, 6 (both steps), 7, 10 and 12, plus the concept zoom.
+- Every deck slide and walkthrough step was screenshotted and inspected. The 2× copies are in `screenshots/` and `screenshots/proposal/`.
+- Mid-transition frames were inspected for the walkthrough: fan-out, stream focus, sheet-to-row, row-to-page, the report turning over and the rise of the digits.
 - **Fixed during review:**
-  - The title H1 was clipped.
-  - Headings overlapped body text on slides 3, 9 and 12.
-  - The family cards overflowed the stage.
-  - The screw was drawn over the barrel and showed through.
-  - The list items on slides 10 and 11 disappeared after animating (keyframe fill used a base opacity of 0).
-  - The 27/142 count-up stopped at 0.
-  - The fine print overlapped on slide 7.
-  - The facts chips wrapped.
-- **Viewports:** at 1366×768, 1280×720, 1024×768 (letterboxed) and 2560×1440 the stage fits, with no scrollbars.
-- **Reduced motion:** with the OS setting on, all content is visible immediately and the counts show their final values.
-- **Fullscreen:** F enters and exits fullscreen (`document.fullscreenElement` confirmed).
+  - A class name clash made the register text huge.
+  - The price digits were clipped.
+  - Headings overlapped the body text.
+  - Register rows were cut off.
+  - The fan titles were hidden by 3D depth.
+  - The `hidden` attribute was overridden on the buttons.
+- **Viewports:** at 1366×768, 1280×720, 1024×768 (letterboxed) and 2560×1440, the stage fits with no scrollbars.
+- **Reduced motion:** with the OS setting on, all content is visible immediately.
 
 ## Performance (headless, software rendering, indicative only)
 
-| Scenario | Before | After |
-|---|---|---|
-| Idle on title (unit animating) | 22 fps | 60 fps |
-| Idle on journey | 12 fps | 61 fps |
-| Slide transitions 1→2, 2→3, 9→10 | 12–17 fps | 28–35 fps |
+| Scenario | Result |
+|---|---|
+| Deck idle | about 60 fps |
+| Deck slide transitions | 28–35 fps |
+| Walkthrough step transitions, before the fix | 14–22 fps |
+| Walkthrough step transitions, after the fix | 26–41 fps |
 
-The fix was removing a CSS `drop-shadow` filter that forced the whole SVG to repaint every frame. It was replaced with a gradient shadow that needs no filter. These numbers come from CPU-only rendering in a container. A laptop with a GPU should be smoother, but that isn't verified.
+**The fix:**
+- The walkthrough's background no longer shifts on every step; the report and sheets carry the motion.
+- Large blurred shadows on the sheets were replaced with tighter ones.
 
-- **File sizes:** single-file deck 1.4 MB, concept 1.6 MB, PDF 3.3 MB.
-- **Network:** no requests to any external host.
+All figures come from CPU-only rendering in a container. A laptop GPU should be smoother, but that isn't verified.
+
+- **File sizes:** deck 1.4 MB, walkthrough 226 KB, concept 1.6 MB.
+- **Network:** no requests to any external host from either file.
 
 ## Content and accuracy
 
-- **Live-site figures:** every number on a slide was re-checked against the live site on 18 Dec 2026.
+- **Live-site figures:** re-checked against the live site on 18 Dec 2026.
   - Main sitemap: 27 URLs (19 × 200, 4 × 301, 4 × 404).
-  - /feeds sitemap: 142 entries (97 category, 24 service, 20 blog, 1 hub).
+  - /feeds sitemap: 142 entries.
   - The footer About link points to `mdplastic.webflow.io`.
-  - Melt-IQ / MELTIQ, Houston and China page text confirmed.
-- **Speed:** quoted as the supplied homepage-only lab test (93 / 100). No real-user data is claimed.
-- **Not shown:** rankings, traffic, lead counts, testimonials and competitor claims. Crawl counts from different research scopes are never combined.
-- **Concept labelling:** the concept is labelled as an exploration, and its conceptual imagery is disclosed on slide 12.
-- **Private material:** the monthly price, the credit and the objection or negotiation guidance appear only in `private/`. That folder is excluded from git because the repository is public.
+  - The Melt-IQ / MELTIQ, Houston and China page text is confirmed.
+- **Walkthrough register rows:**
+  - F-01 and F-02 are marked Verified; both are shown in the deck.
+  - F-03 is marked Needs your data.
+  - F-04 is marked Hypothesis.
+  - Report pages and the cover are labeled "Illustrative".
+- **Data-dependent analysis:** every stream names the data it depends on: Public, Search Console, real-user data, GA4, enquiry outcomes, or their confirmation. The scope slide states that access-dependent analysis is done only where the data is shared, and is otherwise reported as a labeled hypothesis.
+- **Not shown:** rankings, traffic, lead counts, testimonials and competitor claims.
+
+## Private materials
+
+The presenter view, playbook and discovery checklist are in `private/` and `dist/private/`, and are excluded from git because the repository is public.
+
+- The playbook covers the new sequence: D, then A on slide 12, then the price reveal, then slide 13.
+- If asked early, the notes answer the price directly.
+- The monthly anchor, the optional credit and the negotiation guidance appear only there.
 
 ## Not verified
 
-- Behaviour on Mehedi's own laptop and inside a live Google Meet share. Rehearse once and check that text is readable on the receiving end.
-- Browsers other than Chromium. Use Chrome or Edge; Safari and Firefox should work, but they weren't tested.
+- Behavior on Mehedi's own laptop and inside a live Google Meet share. Rehearse once and check that text is readable on the receiving end.
+- Browsers other than Chromium. Use Chrome or Edge.
 - Whether MD Plastics has changed the live pages since the 18 Dec checks.

@@ -311,7 +311,7 @@
       if (id === 'roadmap') leaders($('#phaseLeaders'), $('#phaseList'), UNIT.roadmap, 4);
       if (id === 'priorities') buildPrio();
       if (id === 'halves') countUp(s);
-      if (id === 'concept' || id === 'audit') preloadDemo();
+      if (id === 'concept' || id === 'priorities') { preloadDemo(); preloadProp(); }
       stage.style.setProperty('--gx', (-i * 14) + 'px');
       stage.style.setProperty('--gy', ((i % 3) - 1) * 18 + 'px');
       stage.style.setProperty('--fx', (-i * 22) + 'px');
@@ -338,6 +338,7 @@
 
   /* ---------- overlays ---------- */
   var ov = $('#overview'), help = $('#help'), black = $('#black'), demo = $('#demo'), frame = $('#demoFrame');
+  var prop = $('#prop'), pframe = $('#propFrame'), pstate = null;
   function buildOverview() {
     var ol = $('#ovList'); ol.innerHTML = '';
     slides.forEach(function (s, i) {
@@ -383,6 +384,24 @@
     window.focus();
     broadcast();
   }
+  function preloadProp() {
+    if (pframe && !pframe.getAttribute('src')) pframe.setAttribute('src', document.body.getAttribute('data-proposal-src'));
+  }
+  function openProp() {
+    if (!prop || !prop.hidden) return;
+    closeDemo(); toggle(ov, false); toggle(help, false);
+    preloadProp();
+    prop.hidden = false; pframe.focus();
+    broadcast();
+  }
+  function closeProp(to) {
+    if (!prop || prop.hidden) return;
+    prop.hidden = true;
+    window.focus();
+    if (to === 'close') { var j = slides.map(function (x) { return x.getAttribute('data-id'); }).indexOf('close'); if (j >= 0) go(j, 0); }
+    broadcast();
+  }
+  function toProp(cmd) { try { pframe.contentWindow.postMessage({ mdp: 'cmd', cmd: cmd }, '*'); } catch (e) {} }
   function fullscreen() {
     if (!document.fullscreenElement) (document.documentElement.requestFullscreen || function () {}).call(document.documentElement);
     else document.exitFullscreen();
@@ -403,6 +422,7 @@
     var msg = {
       mdp: 'state', i: cur, step: step, steps: stepsOf(cur), n: N,
       demo: demo ? !demo.hidden : false, black: black ? !black.hidden : false,
+      prop: prop && !prop.hidden ? (pstate || { i: 0, n: 0, id: '' }) : null,
       slides: slides.map(function (s, i) { return { id: s.getAttribute('data-id'), title: s.getAttribute('data-title'), chapter: s.getAttribute('data-chapter'), steps: stepsOf(i) }; })
     };
     var all = peers.slice(); if (pw && !pw.closed) all.push(pw);
@@ -411,12 +431,19 @@
   addEventListener('message', function (e) {
     var d = e.data;
     if (d && d.mdp === 'hash' && PREVIEW) { if (location.hash !== d.hash) location.hash = d.hash; return; }
+    if (d && pframe && e.source === pframe.contentWindow) {
+      if (d.mdp === 'pstate') { pstate = d; broadcast(); }
+      if (d.mdp === 'pclose') closeProp(d.to);
+      return;
+    }
     if (!d || d.mdp !== 'cmd' || PREVIEW) return;
     if (e.source && peers.indexOf(e.source) < 0 && e.source !== pw) peers.push(e.source);
     run(d.cmd, d);
   });
   function run(cmd, d) {
+    if (prop && !prop.hidden && /^(next|prev|first|last|replay)$/.test(cmd)) { toProp(cmd); return; }
     switch (cmd) {
+      case 'proposal': prop.hidden ? openProp() : closeProp(); break;
       case 'next': next(); break;
       case 'prev': prev(); break;
       case 'go': go(d.i, d.step || 0); break;
@@ -441,6 +468,13 @@
     document.addEventListener('keydown', function (e) {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       var k = e.key;
+      if (!prop.hidden) {
+        var pm = { ArrowRight: 'next', ' ': 'next', PageDown: 'next', ArrowDown: 'next', ArrowLeft: 'prev', PageUp: 'prev', ArrowUp: 'prev', Home: 'first', End: 'last', r: 'replay', R: 'replay' }[k];
+        if (k === 'Escape' || k === 'a' || k === 'A') { e.preventDefault(); closeProp(); }
+        else if (pm) { e.preventDefault(); toProp(pm); }
+        else if (k === 'f' || k === 'F') fullscreen();
+        return;
+      }
       if (!demo.hidden) { if (k === 'Escape' || k === 'd' || k === 'D') { e.preventDefault(); closeDemo(); } return; }
       if (!black.hidden && k !== 'f' && k !== 'F') { toggle(black, false); e.preventDefault(); return; }
       if (/^[0-9]$/.test(k)) { setDigits((digits + k).slice(-2)); e.preventDefault(); return; }
@@ -454,6 +488,7 @@
         case 'End': go(N - 1, 0); break;
         case 'o': case 'O': toggle(ov); break;
         case 'd': case 'D': openDemo(); break;
+        case 'a': case 'A': openProp(); break;
         case 'r': case 'R': go(cur, 0, { replay: true }); break;
         case 'f': case 'F': fullscreen(); break;
         case 'p': case 'P': presenter(); break;
@@ -467,11 +502,12 @@
     $$('#hud button').forEach(function (b) {
       b.addEventListener('click', function () {
         var a = b.getAttribute('data-act');
-        ({ prev: prev, next: next, overview: function () { toggle(ov); }, demo: openDemo, replay: function () { go(cur, 0, { replay: true }); }, full: fullscreen, presenter: presenter, help: function () { toggle(help); } })[a]();
+        ({ prev: prev, next: next, overview: function () { toggle(ov); }, demo: openDemo, proposal: openProp, replay: function () { go(cur, 0, { replay: true }); }, full: fullscreen, presenter: presenter, help: function () { toggle(help); } })[a]();
         b.blur();
       });
     });
     $('#launchDemo').addEventListener('click', openDemo);
+    $('#launchProp').addEventListener('click', openProp);
     $('#demoBack').addEventListener('click', closeDemo);
     ov.addEventListener('click', function (e) { if (e.target === ov) toggle(ov, false); });
     help.addEventListener('click', function () { toggle(help, false); });
