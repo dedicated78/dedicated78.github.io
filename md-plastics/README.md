@@ -67,10 +67,10 @@ Key decisions:
 - **Canonical** points to `https://mdplastics.com/`.
 - **`noindex, nofollow`** must be removed at launch.
 
-Found while auditing the live site (fix in production):
-- The category slug `/category/melt-monitoring-control` holds the *Preparation* products (screws and barrels), and the Monitoring category is `/category/monitoring-control-systems`. This undermines topical clarity, so rename it with a 301 redirect.
-- `/about-us` and `/products` return 404.
-- The catalog shows a placeholder phone number, "+1 (555) 123-4567".
+Live-site issues confirmed by GrowwithMH on 18 Dec 2026 (fix in production; see the presentation for the full picture):
+- Core sitemap lists 27 URLs: 19 return 200, 4 return 301 to renamed pages, 4 return 404 (three Temp-Sense variants and an Inject-EX "-copy" page). This concept links directly to the live destinations (`/category/better-melt-preparation`, `/category/better-melt-delivery`, `/product/inject-ex-thermoplastics`, `/product/melt-profiler-system`).
+- The footer About link on the live site points to the staging copy `mdplastic.webflow.io/about`; production `/about` is live.
+- `/product/all` shows a placeholder phone number "+1 (555) 123-4567".
 
 ## Validation results (local, Chromium headless)
 

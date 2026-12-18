@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mdplastics.com — Independent website review · GrowwithMH</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0e0d">
+<link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/deck.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0e0d'/%3E%3Cpath d='M7 16h18' stroke='%235ed174' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body data-demo-src="../md-plastics/index.html" data-presenter="private/presenter.html">
+<div class="viewport" id="viewport">
+<div class="stage" id="stage">
+
+  <!-- ===== background planes (multiplane parallax) ===== -->
+  <div class="bg-far" id="bgFar"></div>
+  <div class="bg-grid" id="bgGrid"></div>
+  <div class="bg-num" id="bgNum">01</div>
+
+  <!-- ===== persistent morph layers ===== -->
+  <div class="layer cells" id="cells" aria-hidden="true"></div>
+
+  <div class="layer unitwrap" id="unit" aria-hidden="true">
+    <svg class="unit" viewBox="0 0 1280 700" width="1280" height="700" focusable="false">
+      <defs>
+        <linearGradient id="gSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d6763"/><stop offset=".18" stop-color="#e9edeb"/><stop offset=".42" stop-color="#a6b0ac"/><stop offset=".7" stop-color="#cfd6d3"/><stop offset="1" stop-color="#4a524f"/></linearGradient>
+        <linearGradient id="gSteelDk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c3331"/><stop offset=".25" stop-color="#7d8783"/><stop offset=".55" stop-color="#4a5350"/><stop offset="1" stop-color="#1d2221"/></linearGradient>
+        <linearGradient id="gHeater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1f1e"/><stop offset=".3" stop-color="#3a4240"/><stop offset=".6" stop-color="#262c2b"/><stop offset="1" stop-color="#101413"/></linearGradient>
+        <linearGradient id="gMelt" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#4a4f4c"/><stop offset=".22" stop-color="#6b5a4c"/><stop offset=".45" stop-color="#d8662c"/><stop offset=".75" stop-color="#ff7a2f"/><stop offset="1" stop-color="#ff9a3c"/></linearGradient>
+        <radialGradient id="gShadow"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+        <clipPath id="cFlights"><rect x="402" y="318" width="748" height="64"/></clipPath>
+        <clipPath id="cBore"><rect x="330" y="320" width="820" height="60"/></clipPath>
+        <clipPath id="cHop"><path d="M1064 280 L1136 280 L1180 142 L1020 142 Z"/></clipPath>
+      </defs>
+      <ellipse class="u-shadow" cx="670" cy="468" rx="600" ry="38" fill="url(#gShadow)"/>
+      <g class="u-hopper">
+        <path d="M1062 280 L1138 280 L1182 140 L1018 140 Z" fill="url(#gSteelDk)" stroke="#7f8a86" stroke-width="1.5"/>
+        <rect x="1012" y="132" width="176" height="12" rx="2" fill="#3a4341"/>
+        <g class="u-pellets" clip-path="url(#cHop)"></g>
+        <g class="u-note"><line x1="1100" y1="128" x2="1100" y2="60"/><circle cx="1100" cy="128" r="5"/><text x="1100" y="44">PURGING</text></g>
+      </g>
+      <g class="u-melt" clip-path="url(#cBore)"><g class="u-meltfill"><rect x="330" y="320" width="820" height="60" fill="url(#gMelt)"/></g></g>
+      <g class="u-screw">
+        <path d="M402 328 H620 L850 338 H1150 V362 H850 L620 372 H402 Z" fill="url(#gSteelDk)"/>
+        <g clip-path="url(#cFlights)"><g class="u-flights" fill="url(#gSteel)"></g></g>
+        <rect x="1150" y="336" width="80" height="28" rx="2" fill="url(#gSteelDk)"/>
+      </g>
+      <g class="u-nrv">
+        <path d="M336 350 L362 330 H368 V370 H362 Z" fill="url(#gSteel)"/>
+        <rect x="366" y="322" width="22" height="56" rx="2" fill="url(#gSteel)" stroke="#2b3230"/>
+        <rect x="394" y="326" width="8" height="48" fill="url(#gSteelDk)"/>
+      </g>
+      <g class="u-barrel">
+        <g class="u-skin">
+          <rect x="330" y="300" width="720" height="100" fill="url(#gSteel)"/>
+          <rect x="330" y="284" width="22" height="132" rx="3" fill="url(#gSteel)"/>
+          <rect x="1028" y="284" width="22" height="132" rx="3" fill="url(#gSteel)"/>
+          <rect x="352" y="300" width="3" height="100" fill="#c5d84a" opacity=".85"/>
+          <g class="u-heaters"></g>
+        </g>
+        <g class="u-cutline" fill="none" stroke="#9fb0aa" stroke-width="1.5"><path d="M330 300 H1050 M330 400 H1050"/><path d="M330 320 H1150 M330 380 H1150" stroke-dasharray="6 6" opacity=".6"/></g>
+        <g class="u-bands"></g>
+        <g class="u-note"><line x1="690" y1="276" x2="690" y2="196"/><circle cx="690" cy="276" r="5"/><text x="690" y="180">PREPARATION</text></g>
+      </g>
+      <g class="u-feed"><rect x="1050" y="282" width="100" height="136" rx="3" fill="url(#gSteelDk)" stroke="#6c7672"/><rect x="1050" y="282" width="100" height="4" fill="#c5d84a" opacity=".85"/></g>
+      <g class="u-cap"><rect x="294" y="290" width="38" height="120" rx="4" fill="url(#gSteel)"/><circle cx="313" cy="302" r="4" fill="#2b3230"/><circle cx="313" cy="398" r="4" fill="#2b3230"/><rect x="294" y="290" width="3" height="120" fill="#c5d84a" opacity=".85"/></g>
+      <g class="u-nozzle">
+        <rect x="172" y="324" width="122" height="52" fill="url(#gSteel)"/>
+        <path d="M232 316 h40 l6 10 v48 l-6 10 h-40 l-6 -10 v-48z" fill="url(#gSteelDk)"/>
+        <path d="M172 330 L112 346 V354 L172 370 Z" fill="url(#gSteel)"/>
+        <rect x="246" y="316" width="3" height="68" fill="#c5d84a" opacity=".85"/>
+        <g class="u-note"><line x1="200" y1="412" x2="200" y2="490"/><circle cx="200" cy="412" r="5"/><text x="200" y="520">DELIVERY</text></g>
+      </g>
+      <g class="u-sensor">
+        <rect x="198" y="296" width="16" height="30" fill="url(#gSteelDk)"/><path d="M194 286 h24 v12 h-24z" fill="url(#gSteel)"/>
+        <g class="u-note"><line x1="206" y1="280" x2="206" y2="200"/><circle cx="206" cy="280" r="5"/><text x="206" y="184">MONITORING</text></g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="layer frames" id="frames" aria-hidden="true">
+    <div class="frame" id="frameA"><div class="fr-bar"><i></i><i></i><i></i><span class="fr-url"></span></div><div class="fr-view"><img alt=""><img alt=""></div><div class="fr-marks"></div></div>
+    <div class="frame" id="frameB"><div class="fr-bar"><i></i><i></i><i></i><span class="fr-url"></span></div><div class="fr-view"><img alt=""><img alt=""></div><div class="fr-marks"></div></div>
+  </div>
+
+  <!-- ===== slides ===== -->
+  <div class="slides" id="slides">
+
+    <!-- 01 TITLE -->
+    <section class="slide" data-id="title" data-title="Independent website review" data-chapter="Introduction">
+      <p class="eyebrow rv" style="left:120px;top:170px"><span class="dot"></span>Independent website review · Preliminary findings</p>
+      <h1 class="rv" style="left:120px;top:240px;width:900px;font-size:94px">mdplastics.com,<br>seen from the outside.</h1>
+      <p class="lead rv" style="left:120px;top:560px;width:640px">An honest look at what is working, what needs attention, and what a full audit would cover.</p>
+      <div class="byline rv" style="left:120px;top:780px">
+        <p><b>Prepared for MD Plastics Inc.</b> · Columbiana, Ohio</p>
+        <p>Mehedi Hassan · GrowwithMH · 18 December 2026</p>
+      </div>
+      <p class="fine rv" style="left:120px;top:960px">Public pages only · no account access · nothing on your website was changed or submitted</p>
+    </section>
+
+    <!-- 02 PURPOSE & AGENDA -->
+    <section class="slide" data-id="agenda" data-title="Purpose and the next 30 minutes" data-chapter="Introduction">
+      <p class="eyebrow rv" style="left:120px;top:110px">Today</p>
+      <h2 class="rv" style="left:120px;top:160px;width:980px">You asked for an honest audit. Here is how we'll use the next 30 minutes.</h2>
+      <div class="pricechip rv" style="left:1290px;top:120px;width:510px">
+        <p class="mono">Your question, answered first</p>
+        <p class="big">$650 <span>one-time</span></p>
+        <p>Fixed fee for the full independent audit. No ongoing commitment.</p>
+      </div>
+      <ol class="agenda" id="agendaList">
+        <li class="rv"><b>Your priorities</b><span>5 min</span><em>What prompted the audit, and what would make it useful</em></li>
+        <li class="rv"><b>What we found</b><span>9 min</span><em>Strengths first, then evidence-backed issues</em></li>
+        <li class="rv"><b>A concept</b><span>4 min</span><em>One way the findings could look in practice</em></li>
+        <li class="rv"><b>The audit</b><span>4 min</span><em>Scope, deliverables and what we'd need from you</em></li>
+        <li class="rv"><b>Your questions</b><span>8 min</span><em>Discussion and next steps</em></li>
+      </ol>
+      <svg class="leaders" id="agendaLeaders" viewBox="0 0 1920 1080"></svg>
+    </section>
+
+    <!-- 03 BUSINESS -->
+    <section class="slide" data-id="business" data-title="Our understanding of MD Plastics" data-chapter="Your business">
+      <p class="eyebrow rv" style="left:120px;top:110px">Our understanding</p>
+      <h2 class="rv" style="left:120px;top:160px;width:760px;font-size:64px">Five families. Seventeen products. One melt path.</h2>
+      <p class="body rv" style="left:120px;top:400px;width:600px">Your catalog follows the polymer from pellet to part. Buyers usually arrive with a problem, not a part number.</p>
+      <div class="fams">
+        <div class="fam rv"><p class="mono">Delivery · 3</p><div class="ph"><img src="assets/img/nrv-280.webp" alt=""><img src="assets/img/minishut-280.webp" alt=""><img src="assets/img/posishut-280.webp" alt=""></div><h3>Valves &amp; nozzles</h3><p>“How do I stop drool or reduce shot variation?”</p></div>
+        <div class="fam rv"><p class="mono">Preparation · 6</p><div class="ph"><img src="assets/img/multipurpose-280.webp" alt=""><img src="assets/img/xla-280.webp" alt=""><img src="assets/img/barrel-280.webp" alt=""></div><h3>Screws &amp; barrels</h3><p>“Which design and material fit my machine and resin?”</p></div>
+        <div class="fam rv"><p class="mono">Monitoring · 3</p><div class="ph"><img src="assets/img/meltiq-280.webp" alt=""><img src="assets/img/tempsense-280.webp" alt=""><img src="assets/img/profiler-280.webp" alt=""></div><h3>Melt sensing</h3><p>“How do I see melt temperature and part quality?”</p></div>
+        <div class="fam rv"><p class="mono">Purging · 2</p><div class="ph"><img src="assets/img/bbu-280.webp" alt=""><img src="assets/img/pcp-280.webp" alt=""></div><h3>Purging compounds</h3><p>“How do I cut color-change time and scrap?”</p></div>
+        <div class="fam rv"><p class="mono">Systems · 3</p><div class="ph"><img src="assets/img/injectex-280.webp" alt=""><img src="assets/img/injectex-3d-280.webp" alt=""><img src="assets/img/extrusion-280.webp" alt=""></div><h3>Inject-EX &amp; 3D printing</h3><p>“Will the system suit my application?”</p></div>
+      </div>
+      <p class="fine rv" style="left:120px;top:1010px">From the live catalog, 18 Dec 2026. Please correct us: which lines matter most commercially, and which are distributed rather than your own?</p>
+    </section>
+
+    <!-- 04 STRENGTHS -->
+    <section class="slide" data-id="strengths" data-title="What is already working" data-chapter="Your business" data-theme="paper">
+      <p class="eyebrow ink rv" style="left:120px;top:110px">What is already working</p>
+      <h2 class="rv" style="left:120px;top:160px;width:820px">A solid base. We see no case for a rebuild.</h2>
+      <ul class="checks" style="left:120px;top:420px;width:780px">
+        <li class="rv"><b>Real engineering content.</b> Product pages carry spec tables, size ranges and patent references.</li>
+        <li class="rv"><b>One clean address.</b> http and www both redirect to https://mdplastics.com.</li>
+        <li class="rv"><b>Consistent contact details</b> across the main site: Columbiana address, phone and email.</li>
+        <li class="rv"><b>Independent proof.</b> Coverage in Plastics Machinery &amp; Manufacturing and Plastics Technology.</li>
+        <li class="rv"><b>Fast homepage in Google's lab test:</b> 93 mobile, 100 desktop. <i>Homepage only, lab data.</i></li>
+      </ul>
+    </section>
+
+    <!-- 05 TWO HALVES -->
+    <section class="slide" data-id="halves" data-title="One domain, two websites" data-chapter="What we found">
+      <p class="eyebrow rv" style="left:120px;top:110px">Finding 1 · Site structure</p>
+      <h2 class="rv" style="left:120px;top:160px;width:1500px">One domain. Two websites.</h2>
+      <div class="stat rv" style="left:120px;top:330px"><b data-count="27">27</b><p>pages in the main Webflow sitemap<br><span>home, about, contact, categories, products</span></p></div>
+      <div class="stat rv" style="left:800px;top:330px"><b data-count="142">142</b><p>pages in a separate /feeds sitemap<br><span>Resource Hub, generated through Gushwork</span></p></div>
+      <ul class="legend rv" style="left:1660px;top:560px">
+        <li><i class="c-core"></i>Main site</li><li><i class="c-cat"></i>97 product-category</li><li><i class="c-svc"></i>24 service</li><li><i class="c-blog"></i>20 blog</li><li><i class="c-hub"></i>1 hub</li>
+      </ul>
+      <p class="callout rv" style="left:120px;top:770px;width:600px">Search engines read both as one company. That makes the /feeds content part of how MD Plastics is understood.</p>
+      <p class="ask rv" style="left:120px;top:960px;width:1600px"><span class="mono">Question for you</span> What was the brief for this section, and has it produced qualified enquiries?</p>
+      <p class="fine rv" style="left:1180px;top:1020px">Entries in the two XML sitemaps, re-counted 18 Dec 2026. Not Google's index.</p>
+    </section>
+
+    <!-- 06 CLAIMS -->
+    <section class="slide" data-id="claims" data-title="Pages that describe a different company" data-chapter="What we found" data-steps="1">
+      <p class="eyebrow rv" style="left:120px;top:90px">Finding 2 · Accuracy</p>
+      <h2 class="rv" style="left:120px;top:140px;width:1600px">Some pages describe a company we couldn't find.</h2>
+      <div class="cap rv" style="left:120px;top:870px;width:780px" data-hide-at="1"><span class="mono">Main product page</span>Melt-IQ: real-time melt temperature monitoring and good/bad part detection for injection molding.</div>
+      <div class="cap rv" style="left:1020px;top:870px;width:780px" data-hide-at="1"><span class="mono">/feeds service page</span>“MELTIQ: Advanced Software for Extrusion Process Management.”</div>
+      <div class="cap" style="left:120px;top:870px;width:780px" data-at="1"><span class="mono">/feeds service page</span>“Houston-area team… across the Gulf Coast region.” We found no Houston or Texas location anywhere else.</div>
+      <div class="cap" style="left:1020px;top:870px;width:780px" data-at="1"><span class="mono">/feeds category page</span>“…from China Manufacturers.” The same page says the product is manufactured in the USA.</div>
+      <p class="ask" style="left:120px;top:1000px;width:1700px" data-at="1"><span class="mono">Question for you</span> Are these accurate? If not, they put trust at risk with technical buyers.</p>
+    </section>
+
+    <!-- 07 SITEMAP -->
+    <section class="slide" data-id="sitemap" data-title="Pathways that lead to dead ends" data-chapter="What we found">
+      <p class="eyebrow rv" style="left:120px;top:110px">Finding 3 · Housekeeping</p>
+      <h2 class="rv" style="left:120px;top:160px;width:1100px">8 of the 27 addresses in your main sitemap don't open the page they name.</h2>
+      <ul class="legend legend-row rv" style="left:120px;top:680px">
+        <li><i class="c-core"></i><b>19</b> open directly</li><li><i class="c-redir"></i><b>4</b> redirect to renamed pages missing from the sitemap</li><li><i class="c-dead"></i><b>4</b> “Page not found”</li>
+      </ul>
+      <ul class="facts rv" style="left:120px;top:760px;width:1100px;--fs:23px">
+        <li>The 404s are three Temp-Sense variants and an “Inject-EX copy” page. <b>Were they retired on purpose?</b></li>
+        <li>The footer “About” link opens a staging copy on webflow.io, not your live About page.</li>
+        <li>Some older links send buyers to the wrong product family, and three legacy technical PDFs no longer load.</li>
+      </ul>
+      <p class="callout rv" style="left:1290px;top:830px;width:510px">Why it matters: search engines and buyers following these pathways reach dead ends. Most of this is quick to fix.</p>
+      <p class="fine rv" style="left:120px;top:1020px">Direct HTTP checks of every main-sitemap URL, 18 Dec 2026: 19 × 200, 4 × 301, 4 × 404.</p>
+    </section>
+
+    <!-- 08 FACTS -->
+    <section class="slide" data-id="facts" data-title="One version of the facts" data-chapter="What we found" data-theme="paper">
+      <p class="eyebrow ink rv" style="left:120px;top:110px">Finding 4 · Consistency</p>
+      <h2 class="rv" style="left:120px;top:160px;width:1100px">Engineers, and AI answers, need one version of MD Plastics.</h2>
+      <div class="factgrid">
+        <div class="frow rv"><p class="mono">Years in business</p><span>Since 1999</span><span>25+</span><span>40+</span><span>45+</span></div>
+        <div class="frow rv"><p class="mono">Patents</p><span>8</span><span>9</span><span>12+</span></div>
+        <div class="frow rv"><p class="mono">Max. screw diameter</p><span>240 mm</span><span>250 mm</span><span>260 mm</span><span>315 mm</span></div>
+        <div class="frow rv"><p class="mono">Melt sensor maximum</p><span>250 °C</span><span>400 °C</span><span>450 °C</span></div>
+      </div>
+      <p class="callout ink rv" style="left:1330px;top:440px;width:470px">Some of these may have good explanations. For example, the founder's experience may predate the company. We'd confirm them with you, not assume.</p>
+      <p class="body ink rv" style="left:1330px;top:720px;width:470px">Figures such as “58% shot consistency” or “6–7 year wear life” also appear without the test conditions behind them.</p>
+      <p class="ask ink rv" style="left:120px;top:970px;width:1500px"><span class="mono">Question for you</span> Which figures are correct, and which claims are approved for publication?</p>
+    </section>
+
+    <!-- 09 ENQUIRY -->
+    <section class="slide" data-id="enquiry" data-title="The enquiry experience" data-chapter="What we found">
+      <p class="eyebrow rv" style="left:120px;top:110px">Finding 5 · Enquiries</p>
+      <h2 class="rv" style="left:120px;top:160px;width:760px;font-size:60px">A buyer asking about a barrel starts with a valve pre-selected.</h2>
+      <ul class="facts rv" style="left:120px;top:420px;width:660px">
+        <li>The general enquiry form defaults to the MDP Non-Return Valve.</li>
+        <li>Fields rely on placeholder text, with no labels, and keyboard focus stays behind the pop-up. That's an accessibility barrier.</li>
+        <li>No fields for machine, screw diameter or resin, the details engineers need to quote.</li>
+        <li class="good">The Mini-Shut page keeps its product selected. That pattern is worth keeping.</li>
+      </ul>
+      <p class="fine rv" style="left:120px;top:1000px;width:700px">We did not submit a test enquiry, so we can't say whether any leads were lost.</p>
+      <p class="ask rv" style="left:880px;top:970px;width:920px"><span class="mono">Question for you</span> How does your team qualify a website enquiry today?</p>
+    </section>
+
+    <!-- 10 JOURNEY -->
+    <section class="slide" data-id="journey" data-title="The industrial buyer journey" data-chapter="Buyer journey">
+      <p class="eyebrow rv" style="left:120px;top:90px">The buyer journey</p>
+      <h2 class="rv" style="left:120px;top:140px;width:1500px">How an engineer finds, checks and contacts a supplier.</h2>
+      <ol class="jny" id="journey">
+        <li data-s="start"><b>Engineering challenge</b><span>Drool, shot variation, melt temperature, wear</span></li>
+        <li data-s="unknown"><b>Search &amp; discovery</b><span>Needs Search Console. Public samples were mixed.</span></li>
+        <li data-s="ok"><b>Product research</b><span>Spec tables, size ranges, patents</span></li>
+        <li data-s="warn"><b>Technical evaluation</b><span>Missing PDFs, conflicting figures, few datasheets</span></li>
+        <li data-s="warn"><b>Supplier credibility</b><span>Strong press; unsourced claims; /feeds contradictions</span></li>
+        <li data-s="warn"><b>Enquiry</b><span>Generic form defaults to one valve</span></li>
+        <li data-s="unknown"><b>Quotation</b><span>Your process. We'd like to understand it.</span></li>
+      </ol>
+      <ul class="legend legend-row rv" style="left:120px;top:1000px">
+        <li><i class="c-core"></i>Supported today</li><li><i class="c-redir"></i>Friction found</li><li><i class="c-hub2"></i>Unknown without your data</li>
+      </ul>
+    </section>
+
+    <!-- 11 PRIORITIES -->
+    <section class="slide" data-id="priorities" data-title="Where effort is likely to pay back" data-chapter="Opportunities" data-theme="paper">
+      <p class="eyebrow ink rv" style="left:120px;top:90px">Opportunities</p>
+      <h2 class="rv" style="left:120px;top:140px;width:1500px">Where the effort is likely to pay back.</h2>
+      <div class="chart" id="prio">
+        <div class="ax-y"><span>Higher impact</span></div><div class="ax-x"><span>Lower effort</span><span>Higher effort</span></div>
+        <p class="quad q1">Quick wins</p><p class="quad q2">Planned projects</p>
+      </div>
+      <ol class="prio-list" id="prioList">
+        <li><b>1</b>Fix sitemap, redirects and dead pages<em>Buyers and crawlers reach real pages</em></li>
+        <li><b>2</b>One approved company fact sheet<em>Consistent claims engineers can trust</em></li>
+        <li><b>3</b>Neutral, labeled enquiry form<em>Cleaner, more complete quote requests</em></li>
+        <li><b>4</b>Decide /feeds with your data<em>Keep what earns visits; fix or retire the rest</em></li>
+        <li><b>5</b>Datasheets &amp; machine-fit details<em>Shorter technical evaluation</em></li>
+        <li><b>6</b>Problem-led engineering guides<em>Visibility for the searches you can win</em></li>
+        <li><b>7</b>Structured data &amp; listings<em>Clearer entity for Google and AI answers</em></li>
+      </ol>
+      <p class="fine rv" style="left:120px;top:1020px">Preliminary judgement from public evidence. The audit validates impact with your data. No ranking, traffic or revenue outcome is guaranteed.</p>
+    </section>
+
+    <!-- 12 CONCEPT -->
+    <section class="slide" data-id="concept" data-title="A concept, not a proposal" data-chapter="Concept">
+      <p class="eyebrow rv" style="left:120px;top:110px">An exploration</p>
+      <h2 class="rv" style="left:120px;top:160px;width:720px;font-size:64px">What the findings could look like in practice.</h2>
+      <ul class="maps rv" style="left:120px;top:440px;width:620px">
+        <li><b>Symptom finder</b><span>→ problem-led search</span></li>
+        <li><b>Product explorer, 17 products</b><span>→ product discovery</span></li>
+        <li><b>Three-step engineering enquiry</b><span>→ enquiry quality</span></li>
+        <li><b>Patent ledger with numbers</b><span>→ one version of the facts</span></li>
+        <li><b>Live URLs &amp; structured data</b><span>→ technical housekeeping</span></li>
+      </ul>
+      <button class="launch rv" id="launchDemo" style="left:120px;top:880px"><span>Open the live concept</span><kbd>D</kbd></button>
+      <p class="fine rv" style="left:120px;top:990px;width:900px">Built with your own product photos; the hero render is conceptual. Not an approved redesign. Your current Webflow platform could deliver most of this.</p>
+    </section>
+
+    <!-- 13 AUDIT -->
+    <section class="slide" data-id="audit" data-title="The independent audit" data-chapter="The audit" data-theme="paper">
+      <p class="eyebrow ink rv" style="left:120px;top:90px">The independent audit</p>
+      <h2 class="rv" style="left:120px;top:140px;width:1100px">From a preliminary look to decisions you can act on.</h2>
+      <div class="cmp rv" style="left:120px;top:350px;width:520px">
+        <p class="mono">Today · preliminary review</p>
+        <ul><li>Public pages only</li><li>Sitemap re-count and direct checks</li><li>Three independent research passes, reconciled</li><li>Sampled searches, not Google data</li><li>Homepage-only speed test</li></ul>
+      </div>
+      <div class="cmp cmp-on rv" style="left:700px;top:350px;width:640px">
+        <p class="mono">The audit</p>
+        <ul><li>Every discoverable URL classified, with evidence</li><li>/feeds reviewed page by page, using your Search Console data if shared</li><li>Technical, mobile and speed checks across page types</li><li>Product, category and enquiry-path review</li><li>Search intent and competitor review</li><li>Prioritized findings register: impact, effort, evidence</li><li>90-day action plan and a review call</li></ul>
+      </div>
+      <div class="price rv" style="left:1400px;top:350px;width:400px">
+        <p class="mono">Investment</p>
+        <p class="big">$650</p>
+        <p class="sub">USD · one-time · fixed fee</p>
+        <p>Yours to implement with your own team, your current provider, or with us. No ongoing commitment.</p>
+      </div>
+      <div class="needs rv" style="left:120px;top:900px;width:1680px">
+        <p class="mono">What would help</p>
+        <span>Search Console &amp; GA4, read-only</span><span>Gushwork reporting</span><span>Priority product lines</span><span>Approved company facts</span><span>Who edits the Webflow site</span>
+      </div>
+    </section>
+
+    <!-- 14 ROADMAP -->
+    <section class="slide" data-id="roadmap" data-title="After the audit, if you choose" data-chapter="The audit">
+      <p class="eyebrow rv" style="left:120px;top:110px">After the audit · only if you choose</p>
+      <h2 class="rv" style="left:120px;top:160px;width:1300px">The findings become a sequence, in whatever order the evidence supports.</h2>
+      <ol class="phases" id="phaseList">
+        <li class="rv"><span class="mono">Phase 1</span><b>Diagnose &amp; validate</b><em>Confirm findings with your data; set baselines</em></li>
+        <li class="rv"><span class="mono">Phase 2</span><b>Fix priorities</b><em>Technical housekeeping, facts, enquiry path</em></li>
+        <li class="rv"><span class="mono">Phase 3</span><b>Improve journeys</b><em>Product detail, datasheets, engineering guides</em></li>
+        <li class="rv"><span class="mono">Phase 4</span><b>Measure &amp; refine</b><em>Qualified enquiries, not vanity metrics</em></li>
+      </ol>
+      <svg class="leaders" id="phaseLeaders" viewBox="0 0 1920 1080"></svg>
+      <p class="fine rv" style="left:120px;top:1010px">Your team, your current provider, or GrowwithMH can deliver any phase. The audit stands on its own.</p>
+    </section>
+
+    <!-- 15 CLOSE -->
+    <section class="slide" data-id="close" data-title="Questions and next step" data-chapter="Next steps">
+      <p class="eyebrow rv" style="left:120px;top:110px">Your priorities</p>
+      <h2 class="rv" style="left:120px;top:160px;width:760px">What would make this audit most useful to you?</h2>
+      <ol class="qs rv" style="left:120px;top:450px;width:720px">
+        <li>Which product lines matter most commercially?</li>
+        <li>What makes a website enquiry qualified for your team?</li>
+        <li>Can you share Search Console and analytics, read-only?</li>
+      </ol>
+      <div class="next rv" style="left:120px;top:800px;width:1680px">
+        <p class="mono">Next step</p>
+        <ol><li>Approve the audit</li><li>Written scope &amp; invoice</li><li>Access checklist</li><li>Audit delivered + review call</li></ol>
+      </div>
+      <p class="fine rv" style="left:120px;top:1010px">Mehedi Hassan · GrowwithMH · Independent website review for MD Plastics Inc.</p>
+    </section>
+
+  </div>
+</div>
+</div>
+
+<!-- ===== presenter chrome (outside the scaled stage) ===== -->
+<div class="hud" id="hud">
+  <button data-act="prev" aria-label="Previous (Left arrow)">‹</button>
+  <span class="hud-n" id="hudN">1 / 15</span>
+  <button data-act="next" aria-label="Next (Right arrow or Space)">›</button>
+  <span class="hud-sep"></span>
+  <button data-act="overview" aria-label="Overview (O)">Overview <kbd>O</kbd></button>
+  <button data-act="demo" aria-label="Open concept (D)">Concept <kbd>D</kbd></button>
+  <button data-act="replay" aria-label="Replay animation (R)">Replay <kbd>R</kbd></button>
+  <button data-act="full" aria-label="Fullscreen (F)">Fullscreen <kbd>F</kbd></button>
+  <button data-act="presenter" aria-label="Presenter view (P)">Presenter <kbd>P</kbd></button>
+  <button data-act="help" aria-label="Shortcuts (?)">?</button>
+</div>
+<div class="progress" id="progress"><i id="progFill"></i></div>
+
+<div class="overview" id="overview" hidden>
+  <div class="ov-in"><p class="mono">Jump to slide · type a number and press Enter</p><ol id="ovList"></ol></div>
+</div>
+<div class="help" id="help" hidden>
+  <div class="help-in">
+    <p class="mono">Keyboard</p>
+    <dl><dt>→ · Space · PgDn</dt><dd>Next</dd><dt>← · PgUp</dt><dd>Previous</dd><dt>Home / End</dt><dd>First / last</dd><dt>1–15 then Enter</dt><dd>Go to slide</dd><dt>O</dt><dd>Overview</dd><dt>D</dt><dd>Open / close concept website</dd><dt>R</dt><dd>Replay slide animation</dd><dt>F</dt><dd>Fullscreen</dd><dt>P</dt><dd>Presenter view (private notes)</dd><dt>B</dt><dd>Black screen</dd><dt>Esc</dt><dd>Close overlay</dd></dl>
+  </div>
+</div>
+<div class="black" id="black" hidden></div>
+
+<div class="demo" id="demo" hidden>
+  <div class="demo-bar"><span><i></i>Concept homepage · exploratory, not the live site</span><button id="demoBack">← Back to presentation <kbd>Esc</kbd></button></div>
+  <iframe id="demoFrame" title="MD Plastics homepage concept" loading="lazy"></iframe>
+</div>
+
+<p class="sr" id="sr" aria-live="polite"></p>
+<script src="assets/js/deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Private presenter material: never commit (public repository)
+private/
+dist/private/
+*.PRIVATE.*
+MD-Plastics-Meeting-Kit-PRIVATE.zip
